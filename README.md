@@ -1,5 +1,7 @@
 # GovernMind
 
+**[Open the live review queue](https://governmind.vercel.app)** · Synthetic examples only. Decisions are specific to your browser session.
+
 A data steward at the fictional Nimbus Health & Pay has 60 cases to review. GovernMind compares a policy-only recommendation with one informed by earlier decisions. The steward can check the evidence, approve the proposal, change it or reject it. The next related case can cite that decision.
 
 **Try GOV-301.** Growth wants raw card numbers for churn reporting. The policy alone leads to a denial. Three prior tickets establish a narrower option, weekly aggregates with a 90-day review. Open **Compare memory** to see both answers.
@@ -35,6 +37,10 @@ On Windows, after installing dependencies and building the frontend, launch [Sta
 | [Band AI](docs/BAND_AI_USAGE.md) | Mention the private agent in a room with just its owner and send `compare GOV-301`. |
 
 After syncing, run `python -m app.verify_live` from the activated environment. This checks scoped recall, both Groq models and Band identity. It uses provider quota. The [live run notes](docs/BAND_AI_USAGE.md) show the end-to-end result. Local credentials, SQLite files and the virtual environment stay outside version control.
+
+## Vercel deployment
+
+[Vercel setup](docs/VERCEL.md) covers the static export, Python API, private Band webhook, and isolated demo data. The public build uses a separate Hindsight bank and signed browser sessions. Use synthetic information only.
 
 ## One-minute walkthrough
 

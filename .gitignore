@@ -4,6 +4,8 @@ __pycache__/
 .ruff_cache/
 .venv/
 .env*
+*.env
+.vercel/
 !.env.example
 *.sqlite*
 *.db*
