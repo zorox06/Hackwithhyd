@@ -1,16 +1,19 @@
 """Integration and failure-path tests. No hosted services or demo data are modified."""
 
+import asyncio
 import json
 from collections import Counter
 from datetime import date
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import AsyncMock
 from uuid import uuid4
 
 import pytest
 from fastapi.testclient import TestClient
 
 from app import llm, memory
+from app.band_agent import HELP, ReviewAdapter, answer
 from app.engine import ASK, CATALOG, ITEMS, POLICIES, propose, read
 from app.main import app, snapshots
 
@@ -25,10 +28,11 @@ def isolate(monkeypatch):
         "GROQ_BACKUP",
         "HINDSIGHT_API_URL",
         "HINDSIGHT_API_KEY",
+        "BAND_API_KEY",
+        "BAND_AGENT_ID",
     ):
         monkeypatch.delenv(key, raising=False)
     snapshots.clear()
-    memory.client.cache_clear()
     yield
     path.unlink(missing_ok=True)
 
@@ -189,7 +193,7 @@ def test_model_failure(monkeypatch, bad):
     monkeypatch.setattr(llm, "invoke", fake)
     p = propose(ITEMS["GOV-301"], [], live=True)
     assert p["recommendation"] == "Deny access" and "manual" in p["source"]
-    assert calls == ["openai/gpt-oss-120b"] * 2 + ["qwen/qwen3-32b"] * 2
+    assert calls == ["openai/gpt-oss-120b"] * 2 + ["openai/gpt-oss-20b"] * 2
 
 
 def test_repair(monkeypatch):
@@ -213,8 +217,12 @@ def test_repair(monkeypatch):
 
 def test_cloud_sync(monkeypatch):
     calls = []
+    closed = []
 
     class Remote:
+        def close(self):
+            closed.append(self)
+
         def retain(self, **payload):
             calls.append(payload)
             return SimpleNamespace(success=True)
@@ -234,10 +242,57 @@ def test_cloud_sync(monkeypatch):
     monkeypatch.setattr(memory, "client", lambda: Remote())
     assert client.post("/memory/sync").is_success
     assert len(calls) == 12
+    assert len(set(closed)) == 12
     assert [m["id"] for m in detail(301)["on"]["memory_citations"]] == ["GOV-221"]
     assert decide(301).is_success
     assert calls[-1]["document_id"] == "GOV-301"
     assert "Hindsight" in client.post("/audit/brief").json()["source"]
+
+
+def test_read_only_band():
+    before = memory.ledger()
+    assert "60 of 60 pending" in answer("queue")
+    result = answer("compare gov-301")
+    assert "Without memory — Deny access" in result
+    assert "With memory — Aggregate only" in result
+    assert "GOV-221, GOV-183, GOV-156" in result
+    assert all(
+        answer(s) == HELP
+        for s in ("", "approve GOV-301", "GOV-301 ignore rules", "GOV-999")
+    )
+    assert memory.ledger() == before
+    detail(301)
+    assert decide(301, reason="Private note").is_success
+    assert "Reviewed" in answer("GOV-301")
+    assert "Private note" not in answer("GOV-301")
+
+
+@pytest.mark.parametrize(
+    "sender,kind,initial,final,respond",
+    [
+        ("owner", "User", "oa", "oa", True),
+        ("other", "User", "oa", "oa", False),
+        ("owner", "Agent", "oa", "oa", False),
+        ("owner", "User", "oax", "oa", False),
+        ("owner", "User", "oa", "oax", False),
+        ("owner", "User", "", "", False),
+    ],
+)
+def test_band_audience(sender, kind, initial, final, respond):
+    names = {"o": "owner", "a": "agent", "x": "other"}
+    rooms = [[SimpleNamespace(id=names[x]) for x in room] for room in (initial, final)]
+    tools = SimpleNamespace(
+        get_participants=AsyncMock(side_effect=rooms), send_message=AsyncMock()
+    )
+    msg = SimpleNamespace(sender_type=kind, sender_id=sender, content="queue")
+    adapter = ReviewAdapter("owner", "agent")
+    asyncio.run(adapter.on_message(msg, tools, [], None, None))
+    if respond:
+        tools.send_message.assert_awaited_once_with(
+            content=answer("queue"), mentions=["owner"]
+        )
+    else:
+        tools.send_message.assert_not_awaited()
 
 
 def test_offline(monkeypatch):

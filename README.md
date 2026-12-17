@@ -24,6 +24,18 @@ On macOS or Linux use `python3` to create the environment and replace `.\.venv\S
 
 The default demo uses SQLite and deterministic rules. No keys are required. For hosted inference or memory, copy `.env.example` to `.env`, set the relevant values and restart. Use a dedicated synthetic bank. Follow the [Hindsight setup and verification guide](docs/HINDSIGHT_USAGE.md) to sync the example tickets and check recall. API usage may incur charges.
 
+## Live integrations
+
+On Windows, after installing dependencies and building the frontend, launch [Start-GovernMind.cmd](Start-GovernMind.cmd) in place of the final command above. It starts the local server and, when configured, a separate private Band worker. Keep both windows open while using the demo. On other platforms, run `python -m app.band_agent` beside the web server.
+
+| Service | What to try |
+| --- | --- |
+| [Hindsight Cloud](docs/HINDSIGHT_USAGE.md) | Sync the 12 examples and inspect the three prior decisions behind GOV-301. |
+| [Groq](app/llm.py) | Compare GOV-301 with memory on and off. Check the source for the actual responding model. |
+| [Band AI](docs/BAND_AI_USAGE.md) | Mention the private agent in a room with just its owner and send `compare GOV-301`. |
+
+After syncing, run `python -m app.verify_live` from the activated environment. This checks scoped recall, both Groq models and Band identity. It uses provider quota. The [live run notes](docs/BAND_AI_USAGE.md) show the end-to-end result. Local credentials, SQLite files and the virtual environment stay outside version control.
+
 ## One-minute walkthrough
 
 1. Open **Start review** on a fresh queue. Compare GOV-301 with memory off and on. Expand GOV-221 to read the evidence.
@@ -82,4 +94,4 @@ The [benchmark report](docs/EVAL_RESULTS.md) includes mistakes, metric definitio
 | [app](app) | FastAPI, policy rules, memory adapters and replay |
 | [data](data) and [policies](policies) | Generated demo fixtures and policy definitions |
 | [tests](tests) | API integration tests and simulated provider failures |
-| [Band AI evidence template](docs/BAND_AI_USAGE.md) | Team documentation for actual use of Band AI |
+| [Band AI walkthrough](docs/BAND_AI_USAGE.md) | Private room setup, access checks and verified comparison |

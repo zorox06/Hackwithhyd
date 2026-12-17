@@ -6,7 +6,6 @@ import os
 import sqlite3
 from contextlib import contextmanager
 from datetime import UTC, datetime
-from functools import lru_cache
 
 from .engine import ITEMS, check, relevant, scope
 
@@ -123,7 +122,6 @@ def ledger():
         ]
 
 
-@lru_cache
 def client():
     url = os.getenv("HINDSIGHT_API_URL")
     if url:
@@ -132,9 +130,20 @@ def client():
         return Hindsight(
             base_url=url,
             api_key=os.getenv("HINDSIGHT_API_KEY") or None,
-            timeout=6,
+            timeout=40,
             max_attempts=1,
         )
+
+
+@contextmanager
+def session():
+    # The SDK binds its HTTP session to the calling thread's event loop.
+    remote = client()
+    try:
+        yield remote
+    finally:
+        if remote is not None:
+            remote.close()
 
 
 def bank():
@@ -148,22 +157,30 @@ def tag(key):
 def deliver(row):
     check({k: v for k, v in row.items() if k != "scope"})
     try:
-        remote = client()
-        if not remote:
-            return "Local memory"
-        meta = {
-            k: row[k]
-            for k in ("id", "asset", "column", "steward", "outcome", "policy", "kind")
-        }
-        if row["expires"]:
-            meta["expires"] = row["expires"]
-        response = remote.retain(
-            bank_id=bank(),
-            document_id=row["id"],
-            content=f"{row['id']} for {row['asset']}.{row['column']} under {row['policy']}. Decision {row['outcome']}. {row['reason']}",
-            metadata=meta,
-            tags=[tag(row["scope"]), *[k + ":" + v for k, v in meta.items()]],
-        )
+        with session() as remote:
+            if not remote:
+                return "Local memory"
+            meta = {
+                k: row[k]
+                for k in (
+                    "id",
+                    "asset",
+                    "column",
+                    "steward",
+                    "outcome",
+                    "policy",
+                    "kind",
+                )
+            }
+            if row["expires"]:
+                meta["expires"] = row["expires"]
+            response = remote.retain(
+                bank_id=bank(),
+                document_id=row["id"],
+                content=f"{row['id']} for {row['asset']}.{row['column']} under {row['policy']}. Decision {row['outcome']}. {row['reason']}",
+                metadata=meta,
+                tags=[tag(row["scope"]), *[k + ":" + v for k, v in meta.items()]],
+            )
         if not response.success:
             raise RuntimeError()
         with database() as db:
@@ -177,17 +194,17 @@ def deliver(row):
 def recall(i, rows):
     cached = relevant(i, rows)
     try:
-        remote = client()
-        if not remote:
-            return cached, "Local memory"
-        check(i["summary"])
-        response = remote.recall(
-            bank_id=bank(),
-            query=i["summary"],
-            tags=[tag(scope(i))],
-            tags_match="all_strict",
-            max_tokens=1600,
-        )
+        with session() as remote:
+            if not remote:
+                return cached, "Local memory"
+            check(i["summary"])
+            response = remote.recall(
+                bank_id=bank(),
+                query=i["summary"],
+                tags=[tag(scope(i))],
+                tags_match="all_strict",
+                max_tokens=1600,
+            )
         ids = {m.document_id for m in response.results}
         # Accept only evidence traceable to this ledger. Keep unsent writes available.
         return [

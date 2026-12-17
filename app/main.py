@@ -192,12 +192,13 @@ def audit():
     source = "Local ledger"
     if decisions and os.getenv("HINDSIGHT_API_URL"):
         try:
-            result = memory.client().reflect(
-                bank_id=memory.bank(),
-                query="Summarize decisions and exceptions in two sentences. Include only evidence from these ticket IDs: "
-                + ", ".join(m["id"] for m in decisions),
-                max_tokens=300,
-            )
+            with memory.session() as remote:
+                result = remote.reflect(
+                    bank_id=memory.bank(),
+                    query="Summarize decisions and exceptions in two sentences. Include only evidence from these ticket IDs: "
+                    + ", ".join(m["id"] for m in decisions),
+                    max_tokens=300,
+                )
             check(result.text)
             if result.text:
                 summary += " " + result.text

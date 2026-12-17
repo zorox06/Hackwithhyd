@@ -63,7 +63,7 @@ def refine(item, policy, memories, baseline, allowed):
     ]
     for model in (
         os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
-        os.getenv("GROQ_BACKUP", "qwen/qwen3-32b"),
+        os.getenv("GROQ_BACKUP", "openai/gpt-oss-20b"),
     ):
         for attempt in range(2):
             try:
