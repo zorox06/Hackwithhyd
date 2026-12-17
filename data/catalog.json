@@ -1,0 +1,962 @@
+{
+  "payments.card_events": {
+    "owner": "Payment operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "card_number",
+      "merchant_id",
+      "amount",
+      "currency",
+      "cust_ref",
+      "card_token",
+      "payment_state"
+    ]
+  },
+  "payments.transactions": {
+    "owner": "Payment operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "card_number",
+      "merchant_id",
+      "amount",
+      "currency",
+      "cust_ref",
+      "card_token",
+      "payment_state"
+    ]
+  },
+  "payments.authorizations": {
+    "owner": "Payment operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "card_number",
+      "merchant_id",
+      "amount",
+      "currency",
+      "cust_ref",
+      "card_token",
+      "payment_state"
+    ]
+  },
+  "payments.chargebacks": {
+    "owner": "Payment operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "card_number",
+      "merchant_id",
+      "amount",
+      "currency",
+      "cust_ref",
+      "card_token",
+      "payment_state"
+    ]
+  },
+  "payments.settlements": {
+    "owner": "Payment operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "card_number",
+      "merchant_id",
+      "amount",
+      "currency",
+      "cust_ref",
+      "card_token",
+      "payment_state"
+    ]
+  },
+  "payments.refunds": {
+    "owner": "Payment operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "card_number",
+      "merchant_id",
+      "amount",
+      "currency",
+      "cust_ref",
+      "card_token",
+      "payment_state"
+    ]
+  },
+  "payments.payouts": {
+    "owner": "Payment operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "card_number",
+      "merchant_id",
+      "amount",
+      "currency",
+      "cust_ref",
+      "card_token",
+      "payment_state"
+    ]
+  },
+  "payments.disputes": {
+    "owner": "Payment operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "card_number",
+      "merchant_id",
+      "amount",
+      "currency",
+      "cust_ref",
+      "card_token",
+      "payment_state"
+    ]
+  },
+  "payments.invoices": {
+    "owner": "Payment operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "card_number",
+      "merchant_id",
+      "amount",
+      "currency",
+      "cust_ref",
+      "card_token",
+      "payment_state"
+    ]
+  },
+  "payments.transfers": {
+    "owner": "Payment operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "card_number",
+      "merchant_id",
+      "amount",
+      "currency",
+      "cust_ref",
+      "card_token",
+      "payment_state"
+    ]
+  },
+  "analytics.sessions": {
+    "owner": "Data platform",
+    "zone": "Analytics",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "email",
+      "device_id",
+      "ip_address",
+      "user_key",
+      "event_name",
+      "campaign_id",
+      "free_text"
+    ]
+  },
+  "analytics.events": {
+    "owner": "Data platform",
+    "zone": "Analytics",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "email",
+      "device_id",
+      "ip_address",
+      "user_key",
+      "event_name",
+      "campaign_id",
+      "free_text"
+    ]
+  },
+  "analytics.journeys": {
+    "owner": "Data platform",
+    "zone": "Analytics",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "email",
+      "device_id",
+      "ip_address",
+      "user_key",
+      "event_name",
+      "campaign_id",
+      "free_text"
+    ]
+  },
+  "analytics.page_views": {
+    "owner": "Data platform",
+    "zone": "Analytics",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "email",
+      "device_id",
+      "ip_address",
+      "user_key",
+      "event_name",
+      "campaign_id",
+      "free_text"
+    ]
+  },
+  "analytics.conversions": {
+    "owner": "Data platform",
+    "zone": "Analytics",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "email",
+      "device_id",
+      "ip_address",
+      "user_key",
+      "event_name",
+      "campaign_id",
+      "free_text"
+    ]
+  },
+  "analytics.attribution": {
+    "owner": "Data platform",
+    "zone": "Analytics",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "email",
+      "device_id",
+      "ip_address",
+      "user_key",
+      "event_name",
+      "campaign_id",
+      "free_text"
+    ]
+  },
+  "analytics.cohorts": {
+    "owner": "Data platform",
+    "zone": "Analytics",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "email",
+      "device_id",
+      "ip_address",
+      "user_key",
+      "event_name",
+      "campaign_id",
+      "free_text"
+    ]
+  },
+  "analytics.funnels": {
+    "owner": "Data platform",
+    "zone": "Analytics",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "email",
+      "device_id",
+      "ip_address",
+      "user_key",
+      "event_name",
+      "campaign_id",
+      "free_text"
+    ]
+  },
+  "analytics.activity": {
+    "owner": "Data platform",
+    "zone": "Analytics",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "email",
+      "device_id",
+      "ip_address",
+      "user_key",
+      "event_name",
+      "campaign_id",
+      "free_text"
+    ]
+  },
+  "analytics.segments": {
+    "owner": "Data platform",
+    "zone": "Analytics",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "email",
+      "device_id",
+      "ip_address",
+      "user_key",
+      "event_name",
+      "campaign_id",
+      "free_text"
+    ]
+  },
+  "marketing.campaigns": {
+    "owner": "Growth",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "ref_code",
+      "email",
+      "campaign_id",
+      "channel",
+      "impressions",
+      "cost",
+      "notes"
+    ]
+  },
+  "marketing.leads": {
+    "owner": "Growth",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "ref_code",
+      "email",
+      "campaign_id",
+      "channel",
+      "impressions",
+      "cost",
+      "notes"
+    ]
+  },
+  "marketing.promotions": {
+    "owner": "Growth",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "ref_code",
+      "email",
+      "campaign_id",
+      "channel",
+      "impressions",
+      "cost",
+      "notes"
+    ]
+  },
+  "marketing.referrals": {
+    "owner": "Growth",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "ref_code",
+      "email",
+      "campaign_id",
+      "channel",
+      "impressions",
+      "cost",
+      "notes"
+    ]
+  },
+  "marketing.offers": {
+    "owner": "Growth",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "ref_code",
+      "email",
+      "campaign_id",
+      "channel",
+      "impressions",
+      "cost",
+      "notes"
+    ]
+  },
+  "marketing.channels": {
+    "owner": "Growth",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "ref_code",
+      "email",
+      "campaign_id",
+      "channel",
+      "impressions",
+      "cost",
+      "notes"
+    ]
+  },
+  "marketing.creatives": {
+    "owner": "Growth",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "ref_code",
+      "email",
+      "campaign_id",
+      "channel",
+      "impressions",
+      "cost",
+      "notes"
+    ]
+  },
+  "marketing.surveys": {
+    "owner": "Growth",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "ref_code",
+      "email",
+      "campaign_id",
+      "channel",
+      "impressions",
+      "cost",
+      "notes"
+    ]
+  },
+  "marketing.audiences": {
+    "owner": "Growth",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "ref_code",
+      "email",
+      "campaign_id",
+      "channel",
+      "impressions",
+      "cost",
+      "notes"
+    ]
+  },
+  "marketing.outreach": {
+    "owner": "Growth",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "ref_code",
+      "email",
+      "campaign_id",
+      "channel",
+      "impressions",
+      "cost",
+      "notes"
+    ]
+  },
+  "crm.customers": {
+    "owner": "Customer operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "cust_ref",
+      "phone",
+      "birth_date",
+      "postal_code",
+      "loyalty_id",
+      "email",
+      "notes"
+    ]
+  },
+  "crm.addresses": {
+    "owner": "Customer operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "cust_ref",
+      "phone",
+      "birth_date",
+      "postal_code",
+      "loyalty_id",
+      "email",
+      "notes"
+    ]
+  },
+  "crm.kyc_documents": {
+    "owner": "Customer operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "cust_ref",
+      "phone",
+      "birth_date",
+      "postal_code",
+      "loyalty_id",
+      "email",
+      "notes"
+    ]
+  },
+  "crm.accounts": {
+    "owner": "Customer operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "cust_ref",
+      "phone",
+      "birth_date",
+      "postal_code",
+      "loyalty_id",
+      "email",
+      "notes"
+    ]
+  },
+  "crm.contacts": {
+    "owner": "Customer operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "cust_ref",
+      "phone",
+      "birth_date",
+      "postal_code",
+      "loyalty_id",
+      "email",
+      "notes"
+    ]
+  },
+  "crm.profiles": {
+    "owner": "Customer operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "cust_ref",
+      "phone",
+      "birth_date",
+      "postal_code",
+      "loyalty_id",
+      "email",
+      "notes"
+    ]
+  },
+  "crm.households": {
+    "owner": "Customer operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "cust_ref",
+      "phone",
+      "birth_date",
+      "postal_code",
+      "loyalty_id",
+      "email",
+      "notes"
+    ]
+  },
+  "crm.enrollments": {
+    "owner": "Customer operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "cust_ref",
+      "phone",
+      "birth_date",
+      "postal_code",
+      "loyalty_id",
+      "email",
+      "notes"
+    ]
+  },
+  "crm.preferences": {
+    "owner": "Customer operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "cust_ref",
+      "phone",
+      "birth_date",
+      "postal_code",
+      "loyalty_id",
+      "email",
+      "notes"
+    ]
+  },
+  "crm.loyalty": {
+    "owner": "Customer operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "cust_ref",
+      "phone",
+      "birth_date",
+      "postal_code",
+      "loyalty_id",
+      "email",
+      "notes"
+    ]
+  },
+  "health.claims": {
+    "owner": "Clinical operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "diagnosis_code",
+      "insurer_id",
+      "claim_id",
+      "notes",
+      "ref_code",
+      "patient_id",
+      "treatment_code"
+    ]
+  },
+  "health.appointments": {
+    "owner": "Clinical operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "diagnosis_code",
+      "insurer_id",
+      "claim_id",
+      "notes",
+      "ref_code",
+      "patient_id",
+      "treatment_code"
+    ]
+  },
+  "health.encounters": {
+    "owner": "Clinical operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "diagnosis_code",
+      "insurer_id",
+      "claim_id",
+      "notes",
+      "ref_code",
+      "patient_id",
+      "treatment_code"
+    ]
+  },
+  "health.prescriptions": {
+    "owner": "Clinical operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "diagnosis_code",
+      "insurer_id",
+      "claim_id",
+      "notes",
+      "ref_code",
+      "patient_id",
+      "treatment_code"
+    ]
+  },
+  "health.referrals": {
+    "owner": "Clinical operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "diagnosis_code",
+      "insurer_id",
+      "claim_id",
+      "notes",
+      "ref_code",
+      "patient_id",
+      "treatment_code"
+    ]
+  },
+  "health.diagnoses": {
+    "owner": "Clinical operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "diagnosis_code",
+      "insurer_id",
+      "claim_id",
+      "notes",
+      "ref_code",
+      "patient_id",
+      "treatment_code"
+    ]
+  },
+  "health.coverage": {
+    "owner": "Clinical operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "diagnosis_code",
+      "insurer_id",
+      "claim_id",
+      "notes",
+      "ref_code",
+      "patient_id",
+      "treatment_code"
+    ]
+  },
+  "health.providers": {
+    "owner": "Clinical operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "diagnosis_code",
+      "insurer_id",
+      "claim_id",
+      "notes",
+      "ref_code",
+      "patient_id",
+      "treatment_code"
+    ]
+  },
+  "health.treatments": {
+    "owner": "Clinical operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "diagnosis_code",
+      "insurer_id",
+      "claim_id",
+      "notes",
+      "ref_code",
+      "patient_id",
+      "treatment_code"
+    ]
+  },
+  "health.archive": {
+    "owner": "Clinical operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "diagnosis_code",
+      "insurer_id",
+      "claim_id",
+      "notes",
+      "ref_code",
+      "patient_id",
+      "treatment_code"
+    ]
+  },
+  "hr.employees": {
+    "owner": "People operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "salary",
+      "bank_account",
+      "employee_id",
+      "manager_id",
+      "location",
+      "job_level",
+      "notes"
+    ]
+  },
+  "hr.payroll": {
+    "owner": "People operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "salary",
+      "bank_account",
+      "employee_id",
+      "manager_id",
+      "location",
+      "job_level",
+      "notes"
+    ]
+  },
+  "hr.benefits": {
+    "owner": "People operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "salary",
+      "bank_account",
+      "employee_id",
+      "manager_id",
+      "location",
+      "job_level",
+      "notes"
+    ]
+  },
+  "hr.attendance": {
+    "owner": "People operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "salary",
+      "bank_account",
+      "employee_id",
+      "manager_id",
+      "location",
+      "job_level",
+      "notes"
+    ]
+  },
+  "hr.reviews": {
+    "owner": "People operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "salary",
+      "bank_account",
+      "employee_id",
+      "manager_id",
+      "location",
+      "job_level",
+      "notes"
+    ]
+  },
+  "hr.compensation": {
+    "owner": "People operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "salary",
+      "bank_account",
+      "employee_id",
+      "manager_id",
+      "location",
+      "job_level",
+      "notes"
+    ]
+  },
+  "hr.allowances": {
+    "owner": "People operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "salary",
+      "bank_account",
+      "employee_id",
+      "manager_id",
+      "location",
+      "job_level",
+      "notes"
+    ]
+  },
+  "hr.contracts": {
+    "owner": "People operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "salary",
+      "bank_account",
+      "employee_id",
+      "manager_id",
+      "location",
+      "job_level",
+      "notes"
+    ]
+  },
+  "hr.leave": {
+    "owner": "People operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "salary",
+      "bank_account",
+      "employee_id",
+      "manager_id",
+      "location",
+      "job_level",
+      "notes"
+    ]
+  },
+  "hr.training": {
+    "owner": "People operations",
+    "zone": "Restricted",
+    "columns": [
+      "row_id",
+      "created_at",
+      "region",
+      "salary",
+      "bank_account",
+      "employee_id",
+      "manager_id",
+      "location",
+      "job_level",
+      "notes"
+    ]
+  }
+}

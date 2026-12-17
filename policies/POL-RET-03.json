@@ -1,0 +1,6 @@
+{
+  "id": "POL-RET-03",
+  "name": "Retention limit",
+  "rule": "Remove records older than 24 months unless a documented, current hold applies to this asset.",
+  "regulation": "GDPR"
+}

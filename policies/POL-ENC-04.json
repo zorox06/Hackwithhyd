@@ -1,0 +1,6 @@
+{
+  "id": "POL-ENC-04",
+  "name": "Encryption at rest",
+  "rule": "Encrypt sensitive columns at rest before releasing a dataset.",
+  "regulation": "Internal"
+}

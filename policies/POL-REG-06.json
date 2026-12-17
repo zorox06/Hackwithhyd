@@ -1,0 +1,6 @@
+{
+  "id": "POL-REG-06",
+  "name": "Regional processing",
+  "rule": "Keep restricted data in its approved region unless a current transfer exception covers this asset.",
+  "regulation": "GDPR"
+}

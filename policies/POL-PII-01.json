@@ -1,0 +1,6 @@
+{
+  "id": "POL-PII-01",
+  "name": "Identifier handling",
+  "rule": "Mask direct identifiers in analytics. Verify ambiguous identifiers against their domain before assigning a personal data label.",
+  "regulation": "DPDP · GDPR"
+}

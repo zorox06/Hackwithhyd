@@ -1,0 +1,242 @@
+{
+  "GOV-301": {
+    "outcome": "Aggregate only",
+    "reason": "Growth may use weekly totals for 90 days. Raw card numbers stay restricted."
+  },
+  "GOV-302": {
+    "outcome": "Mask column",
+    "reason": "Mask direct identifiers before analytics use."
+  },
+  "GOV-303": {
+    "outcome": "Non-personal",
+    "reason": "Marketing uses ref_code for campaign tracking. Each code is shared across many people."
+  },
+  "GOV-304": {
+    "outcome": "Deny access",
+    "reason": "The study has no approval for individual clinical notes."
+  },
+  "GOV-305": {
+    "outcome": "Encrypt column",
+    "reason": "Salary records must be encrypted at rest."
+  },
+  "GOV-306": {
+    "outcome": "Personal",
+    "reason": "Customer operations can resolve cust_ref to a single account holder."
+  },
+  "GOV-307": {
+    "outcome": "Honor hold",
+    "reason": "Legal documented an active hold for this dispute."
+  },
+  "GOV-308": {
+    "outcome": "Allow read-only",
+    "reason": "Finance has a standing mandate for reconciled totals."
+  },
+  "GOV-309": {
+    "outcome": "Block transfer",
+    "reason": "No regional transfer exception covers this export."
+  },
+  "GOV-310": {
+    "outcome": "Non-personal",
+    "reason": "This field contains editorial labels from a controlled vocabulary."
+  },
+  "GOV-311": {
+    "outcome": "Masked only",
+    "reason": "Pseudonymous sessions are sufficient for funnel analysis."
+  },
+  "GOV-312": {
+    "outcome": "Block transfer",
+    "reason": "The processing agreement has expired."
+  },
+  "GOV-313": {
+    "outcome": "Aggregate only",
+    "reason": "Growth may use weekly totals for 90 days. Raw card numbers stay restricted."
+  },
+  "GOV-314": {
+    "outcome": "Mask column",
+    "reason": "Mask direct identifiers before analytics use."
+  },
+  "GOV-315": {
+    "outcome": "Non-personal",
+    "reason": "Marketing uses ref_code for campaign tracking. Each code is shared across many people."
+  },
+  "GOV-316": {
+    "outcome": "Deny access",
+    "reason": "The study has no approval for individual clinical notes."
+  },
+  "GOV-317": {
+    "outcome": "Encrypt column",
+    "reason": "Salary records must be encrypted at rest."
+  },
+  "GOV-318": {
+    "outcome": "Personal",
+    "reason": "Customer operations can resolve cust_ref to a single account holder."
+  },
+  "GOV-319": {
+    "outcome": "Honor hold",
+    "reason": "Legal documented an active hold for this dispute."
+  },
+  "GOV-320": {
+    "outcome": "Allow read-only",
+    "reason": "Finance has a standing mandate for reconciled totals."
+  },
+  "GOV-321": {
+    "outcome": "Block transfer",
+    "reason": "No regional transfer exception covers this export."
+  },
+  "GOV-322": {
+    "outcome": "Non-personal",
+    "reason": "This field contains editorial labels from a controlled vocabulary."
+  },
+  "GOV-323": {
+    "outcome": "Masked only",
+    "reason": "Pseudonymous sessions are sufficient for funnel analysis."
+  },
+  "GOV-324": {
+    "outcome": "Block transfer",
+    "reason": "The processing agreement has expired."
+  },
+  "GOV-325": {
+    "outcome": "Aggregate only",
+    "reason": "Growth may use weekly totals for 90 days. Raw card numbers stay restricted."
+  },
+  "GOV-326": {
+    "outcome": "Mask column",
+    "reason": "Mask direct identifiers before analytics use."
+  },
+  "GOV-327": {
+    "outcome": "Non-personal",
+    "reason": "Marketing uses ref_code for campaign tracking. Each code is shared across many people."
+  },
+  "GOV-328": {
+    "outcome": "Deny access",
+    "reason": "The study has no approval for individual clinical notes."
+  },
+  "GOV-329": {
+    "outcome": "Encrypt column",
+    "reason": "Salary records must be encrypted at rest."
+  },
+  "GOV-330": {
+    "outcome": "Personal",
+    "reason": "Customer operations can resolve cust_ref to a single account holder."
+  },
+  "GOV-331": {
+    "outcome": "Honor hold",
+    "reason": "Legal documented an active hold for this dispute."
+  },
+  "GOV-332": {
+    "outcome": "Allow read-only",
+    "reason": "Finance has a standing mandate for reconciled totals."
+  },
+  "GOV-333": {
+    "outcome": "Block transfer",
+    "reason": "No regional transfer exception covers this export."
+  },
+  "GOV-334": {
+    "outcome": "Non-personal",
+    "reason": "This field contains editorial labels from a controlled vocabulary."
+  },
+  "GOV-335": {
+    "outcome": "Masked only",
+    "reason": "Pseudonymous sessions are sufficient for funnel analysis."
+  },
+  "GOV-336": {
+    "outcome": "Block transfer",
+    "reason": "The processing agreement has expired."
+  },
+  "GOV-337": {
+    "outcome": "Aggregate only",
+    "reason": "Growth may use weekly totals for 90 days. Raw card numbers stay restricted."
+  },
+  "GOV-338": {
+    "outcome": "Mask column",
+    "reason": "Mask direct identifiers before analytics use."
+  },
+  "GOV-339": {
+    "outcome": "Non-personal",
+    "reason": "Marketing uses ref_code for campaign tracking. Each code is shared across many people."
+  },
+  "GOV-340": {
+    "outcome": "Deny access",
+    "reason": "The study has no approval for individual clinical notes."
+  },
+  "GOV-341": {
+    "outcome": "Encrypt column",
+    "reason": "Salary records must be encrypted at rest."
+  },
+  "GOV-342": {
+    "outcome": "Personal",
+    "reason": "Customer operations can resolve cust_ref to a single account holder."
+  },
+  "GOV-343": {
+    "outcome": "Honor hold",
+    "reason": "Legal documented an active hold for this dispute."
+  },
+  "GOV-344": {
+    "outcome": "Allow read-only",
+    "reason": "Finance has a standing mandate for reconciled totals."
+  },
+  "GOV-345": {
+    "outcome": "Block transfer",
+    "reason": "No regional transfer exception covers this export."
+  },
+  "GOV-346": {
+    "outcome": "Non-personal",
+    "reason": "This field contains editorial labels from a controlled vocabulary."
+  },
+  "GOV-347": {
+    "outcome": "Ask for details",
+    "reason": "Specify the business purpose and duration."
+  },
+  "GOV-348": {
+    "outcome": "Block transfer",
+    "reason": "The processing agreement has expired."
+  },
+  "GOV-349": {
+    "outcome": "Aggregate only",
+    "reason": "Growth may use weekly totals for 90 days. Raw card numbers stay restricted."
+  },
+  "GOV-350": {
+    "outcome": "Mask column",
+    "reason": "Mask direct identifiers before analytics use."
+  },
+  "GOV-351": {
+    "outcome": "Non-personal",
+    "reason": "Marketing uses ref_code for campaign tracking. Each code is shared across many people."
+  },
+  "GOV-352": {
+    "outcome": "Deny access",
+    "reason": "The study has no approval for individual clinical notes."
+  },
+  "GOV-353": {
+    "outcome": "Encrypt column",
+    "reason": "Salary records must be encrypted at rest."
+  },
+  "GOV-354": {
+    "outcome": "Personal",
+    "reason": "Customer operations can resolve cust_ref to a single account holder."
+  },
+  "GOV-355": {
+    "outcome": "Honor hold",
+    "reason": "Legal documented an active hold for this dispute."
+  },
+  "GOV-356": {
+    "outcome": "Allow read-only",
+    "reason": "Finance has a standing mandate for reconciled totals."
+  },
+  "GOV-357": {
+    "outcome": "Block transfer",
+    "reason": "No regional transfer exception covers this export."
+  },
+  "GOV-358": {
+    "outcome": "Non-personal",
+    "reason": "This field contains editorial labels from a controlled vocabulary."
+  },
+  "GOV-359": {
+    "outcome": "Masked only",
+    "reason": "Pseudonymous sessions are sufficient for funnel analysis."
+  },
+  "GOV-360": {
+    "outcome": "Block transfer",
+    "reason": "The processing agreement has expired."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "POL-ACC-05",
+  "name": "Least privilege",
+  "rule": "Require a clear purpose. Use the narrowest approved view and grant time-limited access.",
+  "regulation": "Internal"
+}

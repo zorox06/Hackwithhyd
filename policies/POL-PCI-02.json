@@ -1,0 +1,6 @@
+{
+  "id": "POL-PCI-02",
+  "name": "Cardholder access",
+  "rule": "Only Payments Operations may see raw card data. Other teams may use an approved aggregate view.",
+  "regulation": "PCI DSS"
+}
