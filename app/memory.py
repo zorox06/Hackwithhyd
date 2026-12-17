@@ -7,6 +7,9 @@ import sqlite3
 from contextlib import contextmanager
 from datetime import UTC, datetime
 
+from fastapi import HTTPException
+
+from .cloud import workspace
 from .engine import ITEMS, check, relevant, scope
 
 SEEDS = [
@@ -79,6 +82,15 @@ def record(i, outcome, reason, action, citations=(), resolved=False):
     }
 
 
+def examples():
+    for day, (index, number, outcome, reason) in enumerate(
+        sorted(SEEDS, key=lambda r: r[1]), 1
+    ):
+        row = record(list(ITEMS.values())[index], outcome, reason, "Example")
+        row.update(id=f"GOV-{number}", created=f"2026-11-{day:02}T09:00:00+00:00")
+        yield row
+
+
 @contextmanager
 def database():
     db = sqlite3.connect(os.getenv("GOVERNMIND_DB", "governmind.sqlite"), timeout=10)
@@ -88,16 +100,7 @@ def database():
                 "CREATE TABLE IF NOT EXISTS decisions (id TEXT PRIMARY KEY, body TEXT NOT NULL, synced INTEGER DEFAULT 0)"
             )
             if not db.execute("SELECT 1 FROM decisions LIMIT 1").fetchone():
-                for day, (index, number, outcome, reason) in enumerate(
-                    sorted(SEEDS, key=lambda r: r[1]), 1
-                ):
-                    row = record(
-                        list(ITEMS.values())[index], outcome, reason, "Example"
-                    )
-                    row.update(
-                        id=f"GOV-{number}",
-                        created=f"2026-11-{day:02}T09:00:00+00:00",
-                    )
+                for row in examples():
                     insert(db, row)
                 db.commit()
             yield db
@@ -113,6 +116,36 @@ def insert(db, row):
 
 
 def ledger():
+    if space := workspace.get():
+        # A dedicated public bank is seeded once before deploying.
+        seeds = [dict(row, synced=True) for row in examples()][::-1]
+        if space == "band":
+            return seeds
+        try:
+            with session() as remote:
+                docs = remote.list_documents(
+                    bank_id=bank(),
+                    tags=["session:" + space],
+                    tags_match="all_strict",
+                    limit=len(ITEMS),
+                )
+            decisions = []
+            for doc in docs.items:
+                if (
+                    not doc.id.startswith(space + "-")
+                    or "session:" + space not in doc.tags
+                ):
+                    continue
+                row = json.loads(doc.document_metadata["record"])
+                if row["id"] in ITEMS and doc.id == space + "-" + row["id"]:
+                    decisions.append(dict(row, synced=True))
+            return (
+                sorted(decisions, key=lambda row: row["created"], reverse=True) + seeds
+            )
+        except Exception:  # noqa: BLE001 - do not reset a session on a provider outage
+            raise HTTPException(
+                503, "Cannot load cloud decisions. Please retry."
+            ) from None
     with database() as db:
         return [
             dict(json.loads(body), synced=bool(synced))
@@ -174,15 +207,24 @@ def deliver(row):
             }
             if row["expires"]:
                 meta["expires"] = row["expires"]
+            space = workspace.get()
+            document = row["id"]
+            tags = [tag(row["scope"]), *[k + ":" + v for k, v in meta.items()]]
+            if space:
+                document = space + "-" + document
+                meta["record"] = json.dumps(row)
+                tags = ["session:" + space, space + ":" + tag(row["scope"])]
             response = remote.retain(
                 bank_id=bank(),
-                document_id=row["id"],
+                document_id=document,
                 content=f"{row['id']} for {row['asset']}.{row['column']} under {row['policy']}. Decision {row['outcome']}. {row['reason']}",
                 metadata=meta,
-                tags=[tag(row["scope"]), *[k + ":" + v for k, v in meta.items()]],
+                tags=tags,
             )
         if not response.success:
             raise RuntimeError()
+        if workspace.get():
+            return "Hindsight"
         with database() as db:
             db.execute("UPDATE decisions SET synced=1 WHERE id=?", (row["id"],))
         return "Hindsight"
@@ -198,14 +240,25 @@ def recall(i, rows):
             if not remote:
                 return cached, "Local memory"
             check(i["summary"])
+            space = workspace.get()
+            tags = [tag(scope(i))]
+            if space:
+                tags.append(space + ":" + tag(scope(i)))
             response = remote.recall(
                 bank_id=bank(),
                 query=i["summary"],
-                tags=[tag(scope(i))],
-                tags_match="all_strict",
+                tags=tags,
+                tags_match="any_strict" if space else "all_strict",
                 max_tokens=1600,
             )
         ids = {m.document_id for m in response.results}
+        if space:
+            prefix = space + "-"
+            ids = {
+                doc.removeprefix(prefix)
+                for doc in ids
+                if doc and doc.startswith((prefix, "GOV-"))
+            }
         # Accept only evidence traceable to this ledger. Keep unsent writes available.
         return [
             m for m in cached if m["id"] in ids or not m["synced"]

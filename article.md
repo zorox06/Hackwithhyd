@@ -39,11 +39,15 @@ A remote write can fail after the local transaction commits. GovernMind marks th
 The part of the [Hindsight documentation](https://hindsight.vectorize.io/) I care about most here is tag filtering. Our Python adapter sends the request description as the query and a scope tag as a separate constraint.
 
 ```python
+space = workspace.get()
+tags = [tag(scope(i))]
+if space:
+    tags.append(space + ":" + tag(scope(i)))
 response = remote.recall(
     bank_id=bank(),
     query=i["summary"],
-    tags=[tag(scope(i))],
-    tags_match="all_strict",
+    tags=tags,
+    tags_match="any_strict" if space else "all_strict",
     max_tokens=1600,
 )
 ids = {m.document_id for m in response.results}

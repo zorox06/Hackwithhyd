@@ -52,7 +52,8 @@ def answer(content):
 
 
 class ReviewAdapter(SimpleAdapter):
-    def __init__(self, owner, agent_id):
+    def __init__(self, owner, agent_id, replied=None):
+        self.replied = replied
         super().__init__()
         self.owner = owner
         self.agent_id = agent_id
@@ -73,9 +74,11 @@ class ReviewAdapter(SimpleAdapter):
         reply = await asyncio.to_thread(answer, msg.content)
         if await private():
             await tools.send_message(content=reply, mentions=[self.owner])
+            if self.replied is not None:
+                self.replied.set()
 
 
-async def connect():
+async def connect(replied=None):
     key, agent_id = os.environ["BAND_API_KEY"], os.environ["BAND_AGENT_ID"]
     async with httpx.AsyncClient(timeout=15) as client:
         response = await client.get(
@@ -90,10 +93,29 @@ async def connect():
     ):
         raise ValueError("Expected the configured private Band agent.")
     return Agent.create(
-        adapter=ReviewAdapter(profile["owner_uuid"], agent_id),
+        adapter=ReviewAdapter(profile["owner_uuid"], agent_id, replied),
         agent_id=agent_id,
         api_key=key,
     )
+
+
+async def wake_once():
+    # An offline mention is queued by Band. The SDK authenticates and drains it.
+    replied = asyncio.Event()
+    try:
+        async with asyncio.timeout(100):
+            agent = await connect(replied)
+            async with agent:
+                try:
+                    await asyncio.wait_for(replied.wait(), timeout=65)
+                    await asyncio.sleep(1)  # let the SDK acknowledge delivery
+                except TimeoutError:
+                    pass
+        return {"replied": replied.is_set()}
+    except Exception as exc:  # noqa: BLE001 - never log a websocket URL or API key
+        from fastapi import HTTPException
+
+        raise HTTPException(503, type(exc).__name__) from None
 
 
 async def run():

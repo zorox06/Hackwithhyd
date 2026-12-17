@@ -10,7 +10,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
-from . import evaluate, memory
+from . import cloud, evaluate, memory
 from .engine import (
     ASK,
     CATALOG,
@@ -31,7 +31,7 @@ snapshots = {}
 class Decision(BaseModel):
     model_config = ConfigDict(extra="forbid")
     action: Literal["Approve", "Edit", "Reject"]
-    version: str
+    version: str = Field(max_length=16000)
     outcome: str = ""
     reason: str = Field(default="", max_length=260)
     confirm: bool = False
@@ -82,7 +82,10 @@ def detail(ticket: str):
     version = hashlib.sha256(
         json.dumps([ticket, len(rows), on], sort_keys=True).encode()
     ).hexdigest()
-    snapshots[ticket] = (version, len(rows), on)
+    if cloud.workspace.get():
+        version = cloud.pack(ticket, len(rows), on)
+    else:
+        snapshots[ticket] = (version, len(rows), on)
     return {
         "item": i,
         "asset": CATALOG[i["asset"]],
@@ -98,7 +101,11 @@ def detail(ticket: str):
 @app.post("/items/{ticket}/decision")
 def decide(ticket: str, body: Decision):
     i = lookup(ticket)
-    snapshot = snapshots.get(ticket)
+    snapshot = (
+        cloud.unpack(ticket, body.version)
+        if cloud.workspace.get()
+        else snapshots.get(ticket)
+    )
     if not snapshot or snapshot[0] != body.version:
         raise HTTPException(409, "Reopen the case to see the latest recommendation.")
     _, size, p = snapshot
@@ -124,6 +131,15 @@ def decide(ticket: str, body: Decision):
     row["proposed"] = p["recommendation"]
     row["conditions"] = conditions_for(i, outcome)
     try:
+        if cloud.workspace.get():
+            rows = memory.ledger()
+            if len(rows) != size or any(m["id"] == ticket for m in rows):
+                raise HTTPException(409, "The queue changed. Reopen this case.")
+            if memory.deliver(row) != "Hindsight":
+                raise HTTPException(
+                    503, "Cloud save failed. Reopen this case and retry."
+                )
+            return {"decision": row, "status": "Hindsight"}
         with memory.database() as db:
             db.execute("BEGIN IMMEDIATE")
             if db.execute("SELECT COUNT(*) FROM decisions").fetchone()[0] != size:
@@ -198,6 +214,14 @@ def audit():
                     query="Summarize decisions and exceptions in two sentences. Include only evidence from these ticket IDs: "
                     + ", ".join(m["id"] for m in decisions),
                     max_tokens=300,
+                    **(
+                        {
+                            "tags": ["session:" + cloud.workspace.get()],
+                            "tags_match": "all_strict",
+                        }
+                        if cloud.workspace.get()
+                        else {}
+                    ),
                 )
             check(result.text)
             if result.text:
@@ -208,5 +232,5 @@ def audit():
     return {"summary": summary, "source": source, "records": decisions}
 
 
-if (ROOT / "web/out").exists():
+if (ROOT / "web/out").exists() and not os.getenv("VERCEL"):
     app.mount("/", StaticFiles(directory=ROOT / "web/out", html=True), name="web")

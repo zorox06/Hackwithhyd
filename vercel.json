@@ -1,0 +1,33 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --prefix web --no-audit --no-fund",
+  "buildCommand": "npm --prefix web run build",
+  "outputDirectory": "web/out",
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "{app/**,data/**,policies/**}",
+      "maxDuration": 120
+    }
+  },
+  "rewrites": [
+    { "source": "/queue", "destination": "/api/index" },
+    { "source": "/items/:path*", "destination": "/api/index" },
+    { "source": "/memory/:path*", "destination": "/api/index" },
+    { "source": "/insights/:path*", "destination": "/api/index" },
+    { "source": "/audit/:path*", "destination": "/api/index" },
+    { "source": "/eval/run", "destination": "/api/index" },
+    { "source": "/band/wake/:key", "destination": "/api/index" },
+    { "source": "/health", "destination": "/api/index" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "same-origin" },
+        { "key": "X-Frame-Options", "value": "DENY" }
+      ]
+    }
+  ]
+}

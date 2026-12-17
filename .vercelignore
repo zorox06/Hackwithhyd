@@ -1,0 +1,13 @@
+.env*
+*.sqlite*
+*.db*
+.venv/
+work/
+content/
+docs/
+tests/
+.impeccable/
+**/__pycache__/
+**/node_modules/
+web/out/
+web/.next/
