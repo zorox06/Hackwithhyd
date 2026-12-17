@@ -186,7 +186,9 @@ def evaluate_mode(memory: Literal["on", "off"] = "on"):
 def audit():
     rows = memory.ledger()
     decisions = [m for m in rows if m["action"] != "Example"]
-    summary = f"{len(decisions)} of {len(ITEMS)} reviews complete. {sum(m['resolved'] for m in decisions)} departures from precedent acknowledged."
+    departures = sum(m["resolved"] for m in decisions)
+    noun = "departure" if departures == 1 else "departures"
+    summary = f"{len(decisions)} of {len(ITEMS)} reviews complete. {departures} {noun} from precedent acknowledged."
     source = "Local ledger"
     if decisions and os.getenv("HINDSIGHT_API_URL"):
         try:

@@ -1,0 +1,20 @@
+Our agent got every campaign code wrong.
+It scored 100% for consistency.
+
+We built GovernMind with Hindsight agent memory so a data steward can inspect the ticket behind a recommendation.
+
+Four design choices worth copying
+
+1. Save the steward’s decision after review.
+2. Scope exceptions to the exact asset.
+3. Check recalled ticket IDs against the ledger.
+4. If two precedents disagree, ask a human.
+
+For one card request, three tickets changed a denial into weekly aggregates. Raw numbers stayed restricted.
+
+In a local replay of 60 synthetic cases, agreement rose from 36 to 55 correct.
+
+https://github.com/zorox06/Hackwithhyd
+@Code.in
+
+#Hindsight #AgentMemory #AIAgents #LLM

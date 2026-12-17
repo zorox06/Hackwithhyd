@@ -4,6 +4,10 @@ A data steward at the fictional Nimbus Health & Pay has 60 cases to review. Gove
 
 **Try GOV-301.** Growth wants raw card numbers for churn reporting. The policy alone leads to a denial. Three prior tickets establish a narrower option, weekly aggregates with a 90-day review. Open **Compare memory** to see both answers.
 
+[Watch the narrated walkthrough](content/governmind.mp4) · [Read the technical article](article.md) · [Browse the publication kit](content/README.md)
+
+![GovernMind review queue](content/images/queue.png)
+
 ## Run locally
 
 Use Python 3.12 and Node.js 24 with npm. From the repository root, run the following commands in PowerShell.
@@ -30,6 +34,23 @@ The default demo uses SQLite and deterministic rules. No keys are required. For 
 To rehearse again, choose a new file with `GOVERNMIND_DB` and restart. If using Hindsight, choose a fresh bank as well. No real systems are changed.
 
 ## How it works
+
+```mermaid
+flowchart LR
+    A[Steward queue] --> B[FastAPI]
+    B --> C[Policy checks]
+    C --> D[Scoped precedents]
+    D --> E[Recommendation]
+    E --> A
+    A -->|Human decision| F[(SQLite ledger)]
+    F --> D
+    F -. Retain .-> H[Hindsight]
+    H -. Recall IDs .-> D
+    H -. Reflect .-> G[Audit brief]
+    F --> G
+    E -. Optional refinement .-> I[Groq]
+```
+
 
 - **Data** — [The generator](scripts/generate.py) builds 60 table schemas, 600 columns, six internal demo policies and 60 ordered cases. The four themes cover 15 classifications, 20 access requests, 15 violations and 10 exceptions. The ground truth file is used only for scoring.
 - **Queue** — [FastAPI](app/main.py) prioritizes risk within each incoming batch of 12. Queue confidence is a local heuristic, not a calibrated probability. Opening a case runs both comparison paths. When configured, Groq may refine the detail view within the allowed outcomes.

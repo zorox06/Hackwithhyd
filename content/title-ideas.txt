@@ -1,0 +1,20 @@
+Why I check every ticket Hindsight recalls
+I gave Hindsight a queue of conflicting decisions
+How Hindsight connects two requests for card data
+Which Hindsight memories belong in a permissions review?
+A campaign code changed my approach to Hindsight
+I paired Hindsight with a SQLite decision ledger
+When should Hindsight recall a rejected request?
+Tracing a steward’s correction through Hindsight
+What Hindsight remembers about a weekly report
+How I scoped Hindsight recall across payment tables
+Why my Hindsight documents use ticket IDs
+Can Hindsight help resolve conflicting access decisions?
+I tested Hindsight recall against expired exceptions
+Keeping raw card numbers out of Hindsight
+How I chose the tags for Hindsight recall
+A read-only view and two Hindsight precedents
+What happens when a Hindsight write fails?
+How I designed a retryable Hindsight memory adapter
+Teaching Hindsight which marketing codes identify nobody
+I made Hindsight citations inspectable before approval

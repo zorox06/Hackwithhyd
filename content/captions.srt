@@ -1,0 +1,307 @@
+1
+00:00:00,000 --> 00:00:04,167
+Welcome to Govern Mind, a data governance project by Akshay Sekhar.
+
+2
+00:00:04,167 --> 00:00:07,961
+Imagine reviewing sixty requests, and knowing that somewhere,
+
+3
+00:00:07,961 --> 00:00:11,196
+a colleague already answered the very same question.
+
+4
+00:00:11,196 --> 00:00:13,000
+Which ticket would you trust?
+
+5
+00:00:13,500 --> 00:00:14,875
+Here's the first case.
+
+6
+00:00:14,875 --> 00:00:18,625
+Growth wants individual card transactions for a churn model.
+
+7
+00:00:18,625 --> 00:00:21,500
+If you read the last sentence, there's a clue.
+
+8
+00:00:21,500 --> 00:00:23,500
+A weekly total would do the job.
+
+9
+00:00:24,000 --> 00:00:28,573
+Under this company's policy, raw card numbers stay with payment operations.
+
+10
+00:00:28,573 --> 00:00:31,073
+An approved aggregate view could be fine.
+
+11
+00:00:31,073 --> 00:00:34,000
+But how do we know whether anybody approved one?
+
+12
+00:00:34,500 --> 00:00:35,925
+Look at the left side.
+
+13
+00:00:35,925 --> 00:00:38,712
+Without memory, the agent says deny access.
+
+14
+00:00:38,712 --> 00:00:39,879
+That's defensible.
+
+15
+00:00:39,879 --> 00:00:42,018
+It also leaves the analyst stuck.
+
+16
+00:00:42,018 --> 00:00:44,611
+On the right, three prior decisions give
+
+17
+00:00:44,611 --> 00:00:46,749
+the steward a more useful option.
+
+18
+00:00:47,250 --> 00:00:48,920
+Open ticket two twenty one.
+
+19
+00:00:48,920 --> 00:00:51,951
+Growth can use weekly aggregates for ninety days.
+
+20
+00:00:51,951 --> 00:00:53,930
+The raw numbers stay restricted.
+
+21
+00:00:53,930 --> 00:00:56,775
+That distinction matters when I click approve.
+
+22
+00:00:56,775 --> 00:00:59,249
+I'm accepting the narrow recommendation.
+
+23
+00:00:59,750 --> 00:01:00,868
+Watch the counts.
+
+24
+00:01:00,868 --> 00:01:03,236
+There are now fifty nine open items,
+
+25
+00:01:03,236 --> 00:01:06,131
+one completed review, and thirteen memories.
+
+26
+00:01:06,131 --> 00:01:09,486
+This run uses the local ledger and synthetic cases.
+
+27
+00:01:09,486 --> 00:01:12,250
+It never grants access to a real database.
+
+28
+00:01:12,750 --> 00:01:15,593
+In the memory inspector, the newest record shows the
+
+29
+00:01:15,593 --> 00:01:18,492
+field, the outcome, and the tickets that informed it.
+
+30
+00:01:18,492 --> 00:01:20,242
+This gives me a way to check the
+
+31
+00:01:20,242 --> 00:01:23,250
+explanation against what the steward actually approved.
+
+32
+00:01:23,750 --> 00:01:26,060
+Now I search for ticket three thirteen.
+
+33
+00:01:26,060 --> 00:01:28,667
+The request concerns the transactions table.
+
+34
+00:01:28,667 --> 00:01:31,807
+That's a different table in the same payments domain.
+
+35
+00:01:31,807 --> 00:01:33,170
+Notice the match count.
+
+36
+00:01:33,170 --> 00:01:34,000
+It's four now.
+
+37
+00:01:34,500 --> 00:01:36,888
+And there's the ticket we just approved.
+
+38
+00:01:36,888 --> 00:01:39,098
+The column, policy and purpose match.
+
+39
+00:01:39,098 --> 00:01:41,069
+An exception has a tighter scope.
+
+40
+00:01:41,069 --> 00:01:43,398
+A temporary hold on one table shouldn't
+
+41
+00:01:43,398 --> 00:01:45,250
+quietly spread to the next one.
+
+42
+00:01:45,750 --> 00:01:48,343
+Here's where Hindsight fits when connected.
+
+43
+00:01:48,343 --> 00:01:51,841
+We retain each decision with a stable document identifier.
+
+44
+00:01:51,841 --> 00:01:54,857
+On recall, we request strictly matching tags, then
+
+45
+00:01:54,857 --> 00:01:58,054
+check the returned identifiers against local records.
+
+46
+00:01:58,054 --> 00:02:00,165
+These are the actual adapter calls.
+
+47
+00:02:00,165 --> 00:02:03,000
+The hosted service is off for this walkthrough.
+
+48
+00:02:03,500 --> 00:02:05,133
+Now for the awkward case.
+
+49
+00:02:05,133 --> 00:02:07,354
+Finance has two earlier decisions.
+
+50
+00:02:07,354 --> 00:02:11,600
+One allows a read only view, and one limits access to aggregates.
+
+51
+00:02:11,600 --> 00:02:13,756
+The agent asks for clarification.
+
+52
+00:02:13,756 --> 00:02:16,499
+It won't let me wave the conflict through.
+
+53
+00:02:17,000 --> 00:02:19,826
+I choose read only access, restrict the reason to
+
+54
+00:02:19,826 --> 00:02:23,807
+reconciled monthly totals, and acknowledge the conflicting precedent.
+
+55
+00:02:23,807 --> 00:02:25,769
+The save button becomes available.
+
+56
+00:02:25,769 --> 00:02:28,999
+That's the step that makes this a deliberate correction.
+
+57
+00:02:29,500 --> 00:02:32,892
+When I open another matching request, I see the corrected
+
+58
+00:02:32,892 --> 00:02:35,809
+outcome and a reference to ticket three oh eight.
+
+59
+00:02:35,809 --> 00:02:37,714
+The earlier records still exist.
+
+60
+00:02:37,714 --> 00:02:40,749
+The resolution tells the agent which one to follow.
+
+61
+00:02:41,250 --> 00:02:43,321
+Classification works the same way.
+
+62
+00:02:43,321 --> 00:02:46,854
+This marketing reference looks like a personal identifier.
+
+63
+00:02:46,854 --> 00:02:51,300
+A prior review explains that it marks a campaign shared across customers.
+
+64
+00:02:51,300 --> 00:02:53,250
+That changes the proposed label.
+
+65
+00:02:53,750 --> 00:02:58,543
+Finally, we replayed sixty synthetic cases twice, starting with empty memory.
+
+66
+00:02:58,543 --> 00:03:03,088
+Agreement with the expected decisions rose from thirty six to fifty five.
+
+67
+00:03:03,088 --> 00:03:05,890
+The cases repeat on purpose, so this measures
+
+68
+00:03:05,890 --> 00:03:09,750
+reuse of corrections, not performance on unseen organizations.
+
+69
+00:03:10,250 --> 00:03:11,959
+The surprise was consistency.
+
+70
+00:03:11,959 --> 00:03:14,966
+It fell from a hundred percent to just over eighty.
+
+71
+00:03:14,966 --> 00:03:19,094
+A rule that repeats the same mistake gets a perfect consistency score.
+
+72
+00:03:19,094 --> 00:03:22,749
+Correcting it makes the first answer disagree with later ones.
+
+73
+00:03:23,250 --> 00:03:25,790
+That's why I'd start with the audit trail.
+
+74
+00:03:25,790 --> 00:03:26,758
+Pick a decision.
+
+75
+00:03:26,758 --> 00:03:28,814
+Find the evidence that changed it.
+
+76
+00:03:28,814 --> 00:03:31,475
+Then ask whether that evidence belongs here.
+
+77
+00:03:31,475 --> 00:03:34,500
+That's the test I want a governance agent to pass.
